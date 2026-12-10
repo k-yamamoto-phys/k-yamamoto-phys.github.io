@@ -12,6 +12,7 @@ import remarkMath from "remark-math";
 // import type { ContainerNode } from "./container-node";
 import remarkParse from "remark-parse";
 import { markdownImagePath } from "../../../scripts/markdown-image-path";
+import { rehypePdfPreview } from "../../../scripts/markdown-pdf-preview";
 import { withBasePath, withoutBasePath } from "./site-paths";
 import remarkGfm from "remark-gfm";
 export async function convertMarkdownToHtml(markdownString: string): Promise<string> {
@@ -27,6 +28,7 @@ export async function convertMarkdownToHtml(markdownString: string): Promise<str
         .use(rehypeKatex) // 数式対応
         .use(rehyperImageWithCaption, { altData: altParts }) // 画像にキャプションを追加
         .use(rehyperh3Decorate) // h3をデコレート
+        .use(rehypePdfPreview)
         .use(rehypeBasePathAssets)
         .use(rehypeStringify) // HTML AST → HTML文字列に変換
         .process(markdownString);
@@ -45,6 +47,7 @@ export async function convertMarkdownToHtmlWithSectionize(markdownString: string
         .use(rehypeKatex) // 数式対応
         .use(rehyperImageWithCaption, { altData: altParts }) // 画像にキャプションを追加
         .use(rehyperh3Decorate) // h3をデコレート
+        .use(rehypePdfPreview)
         .use(rehypeSectionize) // セクション分割
         .use(rehypeBasePathAssets)
         .use(rehypeStringify) // HTML AST → HTML文字列に変換

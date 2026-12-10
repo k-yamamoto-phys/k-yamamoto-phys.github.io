@@ -23,18 +23,15 @@
     [量子物質における超伝導研究の最前線](https://www.rs.tus.ac.jp/tohyama/SC2026/) @ Kyoto University, December 2026
 - title: Exceptional fermionic superfluidity with spin-dependent nonreciprocity
   presenter: Kazuki Yamamoto
-  date: "2026-12-07"
+  date: "2026-12-10"
   category: seminar
   type: invited
-  detail: >
+  detail: |
     [Fundamental Quantum Science Program Seminar](https://fqsp.riken.jp/program/) @ RIKEN, December 2026
-- title: "Quantum Master Equation Approach to Periodically Driven Superconductors"
-  presenter: Yuta Shigedomi, Masaya Nakagawa, Kazuki Yamamoto, Koki Shiraishi and Tsuneya Yoshida
-  date: "2026-11-24"
-  category: international
-  type: poster
-  detail: >
-    [CDS × QUAST Joint Workshop Frontiers in Correlated Quantum Matter](https://rytaroarita.github.io/cds-quast-conference2026/index.html) @ University of Tokyo, November 2026
+
+    ```pdf-preview
+    /pdfs/presentations/20261210_FQSP_Seminar_series_No28.pdf
+    ```
 - title: "Exceptional fermionic superfluidity with spin-dependent nonreciprocity"
   presenter: Kazuki Yamamoto
   date: "2026-11-26"
@@ -43,6 +40,13 @@
   detail: >
     [Atomic Physics 2026](https://www.pks.mpg.de/atom26) @ Max Planck Institute for the Physics of Complex Systems (MPIPKS), Dresden, November 2026
 
+- title: "Quantum Master Equation Approach to Periodically Driven Superconductors"
+  presenter: Yuta Shigedomi, Masaya Nakagawa, Kazuki Yamamoto, Koki Shiraishi and Tsuneya Yoshida
+  date: "2026-11-24"
+  category: international
+  type: poster
+  detail: >
+    [CDS × QUAST Joint Workshop Frontiers in Correlated Quantum Matter](https://rytaroarita.github.io/cds-quast-conference2026/index.html) @ University of Tokyo, November 2026
 - title: "Dissipation-induced nonequilibrium phase transitions of fermionic superfluids in multi-terminal Josephson junctions"
   presenter: Soma Takemori and Kazuki Yamamoto
   date: "2026-11-23"

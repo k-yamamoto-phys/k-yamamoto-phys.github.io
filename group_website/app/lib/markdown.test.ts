@@ -58,6 +58,15 @@ describe("convertMarkdownToHtml", () => {
         expect(html).toContain('src="/group/images/presentations/poster.jpg"');
     });
 
+    it("adds the group base path to both the PDF and its preview image", async () => {
+        vi.stubEnv("NEXT_PUBLIC_GROUP_BASE_PATH", "/group");
+        const html = await convertMarkdownToHtml("```pdf-preview\n/pdfs/presentations/seminar.pdf\n```");
+
+        expect(html).toContain('href="/group/pdfs/presentations/seminar.pdf"');
+        expect(html).toContain('src="/group/pdfs/presentations/seminar.webp"');
+        expect(html).not.toContain("<pre>");
+    });
+
     it("renders math in image captions using KaTeX", async () => {
         const html = await convertMarkdownToHtml("![$E=mc^2$](image.png)");
         expect(html).toContain("katex");

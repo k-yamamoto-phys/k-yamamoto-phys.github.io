@@ -1,0 +1,52 @@
+.pdf-preview {
+  display: block;
+  width: min(100%, 26rem);
+  overflow: hidden;
+  border: 1px solid var(--color-base-300);
+  border-radius: 0.75rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  text-decoration: none;
+}
+
+.presentation-detail > .pdf-preview {
+  margin-top: 0.5rem;
+}
+
+.pdf-preview:hover {
+  border-color: var(--color-secondary);
+}
+
+.pdf-preview:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.pdf-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pdf-preview-type {
+  flex: none;
+  padding: 0.28rem 0.4rem;
+  border-radius: 0.35rem;
+  background: #a51d37;
+  color: white;
+  font-size: 0.72rem;
+}
+
+.pdf-preview > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center top;
+  border-top: 1px solid var(--color-base-300);
+  background: white;
+}

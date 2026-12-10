@@ -37,6 +37,25 @@ describe("convertMarkdownToHtml", () => {
         expect(html).toContain('rel="nofollow noopener noreferrer"');
     });
 
+    it("renders a local PDF preview below the meeting link and leaves an external PDF fence as code", async () => {
+        const html = await convertMarkdownToHtml([
+            "[Seminar](https://example.com/seminar)",
+            "",
+            "```pdf-preview",
+            "/pdfs/presentations/seminar.pdf",
+            "```",
+            "",
+            "```pdf-preview",
+            "//example.com/remote.pdf",
+            "```",
+        ].join("\n"));
+
+        expect(html).toContain('href="https://example.com/seminar"');
+        expect(html).toContain('class="pdf-preview not-prose" href="/pdfs/presentations/seminar.pdf"');
+        expect(html).toContain('src="/pdfs/presentations/seminar.webp"');
+        expect(html).toContain('<pre><code class="language-pdf-preview">//example.com/remote.pdf');
+    });
+
     it("wraps images with a caption container and renders the alt text", async () => {
         const html = await convertMarkdownToHtml("![Caption](image.png)");
         expect(html).toContain(

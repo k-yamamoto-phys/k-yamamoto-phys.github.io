@@ -34,6 +34,19 @@
 - 画像の `alt` からキャプションを生成
 - 両サイトの `presentation.yml`・`activity.yml`・`press_releases.yml` は、ルートで `python site_data/_misc/sort_presentation.py` を実行すると、コメントや書式を保って日付降順にソート可能（PyYAML が必要）。期間は開始日を基準とし、同日の順序は維持する。`--check` で書き換えずに確認でき、未整列なら終了コード 1 を返す。
 
+発表のPDFをカード表示するには、掲載先の `public/pdfs/presentations/` にPDFと、1ページ目を画像にした同名の `.webp` を置きます。`presentation.yml` の `detail` は `|` で改行を保持し、会議情報の後に空行を置いて次のブロックを書きます。
+
+````yaml
+  detail: |
+    [会議名](https://example.com/seminar) @ 会場, 2026年12月
+
+    ```pdf-preview
+    /pdfs/presentations/seminar.pdf
+    ```
+````
+
+カード全体を押すとPDFが開きます。研究室サイトでも `detail` には `/group` を付けずに書きます。
+
 ## 開発
 
 devcontainer を利用する場合は、ホストに Git が必要です。初回起動時に

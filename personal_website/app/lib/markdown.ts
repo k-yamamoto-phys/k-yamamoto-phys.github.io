@@ -11,6 +11,7 @@ import remarkMath from "remark-math";
 // import type { ContainerNode } from "./container-node";
 import remarkParse from "remark-parse";
 import { markdownImagePath } from "../../../scripts/markdown-image-path";
+import { rehypePdfPreview } from "../../../scripts/markdown-pdf-preview";
 
 export async function convertMarkdownToHtml(markdownString: string): Promise<string> {
     const altParts = await extractAlts(markdownString); // 画像のalt部分を事前に抽出（remarkmathがparse前に動作して、alt内の数式ノーテーションを削除してしまうため）
@@ -24,6 +25,7 @@ export async function convertMarkdownToHtml(markdownString: string): Promise<str
         .use(rehypeKatex) // 数式対応
         .use(rehyperImageWithCaption, { altData: altParts }) // 画像にキャプションを追加
         .use(rehyperh3Decorate) // h3をデコレート
+        .use(rehypePdfPreview)
         .use(rehypeMarkdownImagePaths)
         .use(rehypeStringify) // HTML AST → HTML文字列に変換
         .process(markdownString);
@@ -42,6 +44,7 @@ export async function convertMarkdownToHtmlWithSectionize(markdownString: string
         .use(rehypeKatex) // 数式対応
         .use(rehyperImageWithCaption, { altData: altParts }) // 画像にキャプションを追加
         .use(rehyperh3Decorate) // h3をデコレート
+        .use(rehypePdfPreview)
         .use(rehypeSectionize) // セクション分割
         .use(rehypeMarkdownImagePaths)
         .use(rehypeStringify) // HTML AST → HTML文字列に変換
