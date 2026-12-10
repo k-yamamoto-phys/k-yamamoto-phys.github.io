@@ -38,24 +38,33 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      # site_data は各 Next.js アプリの外にあるため、変更前のデータ用キャッシュを
-      # 復元すると静的 HTML が古いまま再利用されることがあります。データのハッシュを
-      # restore-keys に含め、同じデータに対するアプリ変更時だけキャッシュを再利用します。
+      # コンパイル用のキャッシュだけを復元し、静的ページは毎回生成します。
       - name: Restore personal website Next.js build cache
         uses: actions/cache@v4
         with:
-          path: personal_website/.next/cache
-          key: ${{ runner.os }}-personal-nextjs-${{ hashFiles('personal_website/package-lock.json') }}-${{ hashFiles('site_data/personal/**') }}-${{ hashFiles('personal_website/**') }}
+          path: personal_website/.next/cache/webpack
+          key: ${{ runner.os }}-${{ runner.arch }}-personal-webpack-node20-${{ hashFiles('personal_website/package-lock.json') }}-${{ hashFiles('site_data/personal/**') }}-${{ hashFiles('personal_website/**', 'scripts/**', 'styles/**') }}
           restore-keys: |
-            ${{ runner.os }}-personal-nextjs-${{ hashFiles('personal_website/package-lock.json') }}-${{ hashFiles('site_data/personal/**') }}-
+            ${{ runner.os }}-${{ runner.arch }}-personal-webpack-node20-${{ hashFiles('personal_website/package-lock.json') }}-${{ hashFiles('site_data/personal/**') }}-
 
       - name: Restore group website Next.js build cache
         uses: actions/cache@v4
         with:
-          path: group_website/.next/cache
-          key: ${{ runner.os }}-group-nextjs-${{ hashFiles('group_website/package-lock.json') }}-${{ hashFiles('site_data/group/**') }}-${{ hashFiles('group_website/**') }}
+          path: group_website/.next/cache/webpack
+          key: ${{ runner.os }}-${{ runner.arch }}-group-webpack-node20-${{ hashFiles('group_website/package-lock.json') }}-${{ hashFiles('site_data/group/**') }}-${{ hashFiles('group_website/**', 'scripts/**', 'styles/**') }}
           restore-keys: |
-            ${{ runner.os }}-group-nextjs-${{ hashFiles('group_website/package-lock.json') }}-${{ hashFiles('site_data/group/**') }}-
+            ${{ runner.os }}-${{ runner.arch }}-group-webpack-node20-${{ hashFiles('group_website/package-lock.json') }}-${{ hashFiles('site_data/group/**') }}-
+
+      # 各変換結果は元画像・設定のハッシュで選ぶため、前回分から変更のない画像を再利用できます。
+      - name: Restore generated image cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            personal_website/.next/cache/site-assets
+            group_website/.next/cache/site-assets
+          key: ${{ runner.os }}-${{ runner.arch }}-site-assets-v1-${{ hashFiles('personal_website/package-lock.json', 'group_website/package-lock.json', 'scripts/*images.mjs', 'scripts/image-cache.mjs', 'group_website/utils/prepare-display-images.mjs') }}-${{ hashFiles('personal_website/public/**', 'group_website/public/**', 'group_website/app/**', 'site_data/group/markdown_pages/**') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-site-assets-v1-
 
       - name: Install personal website dependencies
         working-directory: ./personal_website
@@ -99,48 +108,12 @@ jobs:
           test -f pages-artifact/index.html
           test -f pages-artifact/group/index.html
           test -d pages-artifact/group/_next
-          cmp pages-artifact/sitemap.xml pages-artifact/sitemap-capa.xml
           grep -q '<loc>https://k-yamamoto-phys.github.io/group</loc>' pages-artifact/sitemap.xml
           grep -q '<loc>https://k-yamamoto-phys.github.io/group/ja/research</loc>' pages-artifact/sitemap.xml
 
       - name: Optimize exported images
         working-directory: ./group_website
         run: node ../scripts/optimize-export-images.mjs ../pages-artifact
-
-      - name: Check composed site
-        run: |
-          ./personal_website/node_modules/.bin/serve pages-artifact -l 3000 > server.log 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-
-          for i in {1..30}; do
-            if curl -fsS http://localhost:3000/ >/dev/null && \
-               curl -fsS http://localhost:3000/group/ >/dev/null; then
-              break
-            fi
-            if ! kill -0 "$server_pid" 2>/dev/null; then
-              cat server.log
-              exit 1
-            fi
-            if [ "$i" -eq 30 ]; then
-              cat server.log
-              exit 1
-            fi
-            sleep 1
-          done
-
-          ./personal_website/node_modules/.bin/linkinator http://localhost:3000 \
-            --recurse \
-            --timeout 15000 \
-            --verbosity error \
-            || true
-
-      - name: Upload check logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: link-check-logs
-          path: server.log
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

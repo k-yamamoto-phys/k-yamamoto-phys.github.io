@@ -22,7 +22,7 @@ const BadgeMap = {
     poster: "presentation-badge--poster",
 }
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`発表`, `山本和樹の発表一覧`, '/ja/presentations', "ja");
+    return MetadataGenerator(`発表`, `山本グループのメンバーと共同研究者による学会・セミナーでの発表一覧`, '/ja/presentations', "ja");
 }
 
 export default async function Page() {

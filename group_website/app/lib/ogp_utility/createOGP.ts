@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createCanvas, Image, registerFont } from "canvas";
+import { createHash, randomUUID } from "node:crypto";
+import { cairoVersion, createCanvas, Image, registerFont, version as canvasVersion } from "canvas";
 
 export const OGPwidth = 1200;
 export const OGPheight = 630;
@@ -10,6 +11,40 @@ export type OGPLanguage = "ja" | "en";
 const utilityDirectory = path.join(process.cwd(), "app/lib/ogp_utility");
 const publicDirectory = path.join(process.cwd(), "public");
 const outputDirectory = path.join(publicDirectory, "ogp/generated");
+const cacheDirectory = path.join(process.cwd(), ".next/cache/site-assets/ogp");
+const boldFont = path.join(utilityDirectory, "NotoSansJP-Bold.ttf");
+const regularFont = path.join(utilityDirectory, "NotoSansJP-Regular.ttf");
+const backgroundPath = path.join(publicDirectory, "images/OMU_photo.png");
+const renderInputs = [path.join(utilityDirectory, "createOGP.ts"), boldFont, regularFont, backgroundPath];
+let renderFingerprint: { stamp: string; hash: string } | undefined;
+let fontsRegistered = false;
+
+function getRenderFingerprint() {
+    // 同じプロセスでは、入力に更新がない限りフォントや背景を読み直さない。
+    const stamp = renderInputs.map(file => {
+        const stats = fs.statSync(file);
+        return `${stats.size}:${stats.mtimeMs}:${stats.ctimeMs}`;
+    }).join("|");
+    if (renderFingerprint?.stamp === stamp) return renderFingerprint.hash;
+
+    const hash = createHash("sha256").update(JSON.stringify([canvasVersion, cairoVersion]));
+    for (const file of renderInputs) {
+        hash.update(createHash("sha256").update(fs.readFileSync(file)).digest());
+    }
+    renderFingerprint = { stamp, hash: hash.digest("hex") };
+    return renderFingerprint.hash;
+}
+
+function writeImage(file: string, image: Buffer) {
+    const temporary = `${file}.${randomUUID()}.tmp`;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    try {
+        fs.writeFileSync(temporary, image);
+        fs.renameSync(temporary, file);
+    } finally {
+        fs.rmSync(temporary, { force: true });
+    }
+}
 
 const japanesePageNames: Record<string, string> = {
     home: "ホーム",
@@ -22,15 +57,6 @@ const japanesePageNames: Record<string, string> = {
     presentations: "発表",
     "not-found": "ページが見つかりません（404）",
 };
-
-registerFont(path.join(utilityDirectory, "NotoSansJP-Bold.ttf"), {
-    family: "Noto Sans JP",
-    weight: "bold",
-});
-registerFont(path.join(utilityDirectory, "NotoSansJP-Regular.ttf"), {
-    family: "Noto Sans JP",
-    weight: "normal",
-});
 
 function fileNameFor(pagePath: string, lang: OGPLanguage) {
     const slug = pagePath
@@ -128,12 +154,33 @@ function titleLayout(
 export function createOGP(title: string, pagePath: string, lang: OGPLanguage) {
     const normalizedTitle = resolvePageTitle(title, pagePath, lang);
     const fileName = fileNameFor(pagePath, lang);
-    const outputPath = path.join(outputDirectory, fileName);
+    const key = createHash("sha256")
+        .update(JSON.stringify([getRenderFingerprint(), lang, normalizedTitle]))
+        .digest("hex");
+    const cachePath = path.join(cacheDirectory, `${key}.png`);
+    let image: Buffer;
+    try {
+        image = fs.readFileSync(cachePath);
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+        image = renderOGP(normalizedTitle, lang);
+        writeImage(cachePath, image);
+    }
+    writeImage(path.join(outputDirectory, fileName), image);
+    return `/ogp/generated/${fileName}`;
+}
+
+function renderOGP(title: string, lang: OGPLanguage) {
+    if (!fontsRegistered) {
+        registerFont(boldFont, { family: "Noto Sans JP", weight: "bold" });
+        registerFont(regularFont, { family: "Noto Sans JP", weight: "normal" });
+        fontsRegistered = true;
+    }
     const canvas = createCanvas(OGPwidth, OGPheight);
     const context = canvas.getContext("2d");
 
     const background = new Image();
-    background.src = fs.readFileSync(path.join(publicDirectory, "images/OMU_photo.png"));
+    background.src = fs.readFileSync(backgroundPath);
     drawCoverImage(context, background);
 
     const shade = context.createLinearGradient(0, 0, OGPwidth, 0);
@@ -152,7 +199,7 @@ export function createOGP(title: string, pagePath: string, lang: OGPLanguage) {
     context.font = 'normal 27px "Noto Sans JP"';
     context.fillText(lang === "ja" ? "大阪公立大学 山本グループ" : "Yamamoto Group · Osaka Metropolitan University", 84, 112);
 
-    const { fontSize, lines } = titleLayout(context, normalizedTitle, lang);
+    const { fontSize, lines } = titleLayout(context, title, lang);
     const lineHeight = Math.round(fontSize * 1.35);
     const titleHeight = lines.length * lineHeight;
     const titleTop = Math.max(206, 332 - titleHeight / 2);
@@ -168,8 +215,5 @@ export function createOGP(title: string, pagePath: string, lang: OGPLanguage) {
         548,
     );
 
-    fs.mkdirSync(outputDirectory, { recursive: true });
-    fs.writeFileSync(outputPath, canvas.toBuffer("image/png"));
-
-    return `/ogp/generated/${fileName}`;
+    return canvas.toBuffer("image/png");
 }

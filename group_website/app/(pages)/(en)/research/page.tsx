@@ -6,7 +6,7 @@ import md_content from "@/group/research_en.md";
 import { PressReleases } from "@/app/ui/server/press_release";
 import { IoIosArrowDown } from "react-icons/io";
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`Research`, `introductions of the research  in Yamamoto group`, '/research', "en");
+    return MetadataGenerator(`Research`, `Research topics in nonequilibrium quantum many-body physics and press releases from the Yamamoto Group`, '/research', "en");
 }
 
 export default async function Pages() {

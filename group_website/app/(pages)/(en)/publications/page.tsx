@@ -16,7 +16,7 @@ type Paper = {
     };
 }
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`Publications`, `List of academic publications in Yamamoto group`, '/publications', "en");
+    return MetadataGenerator(`Publications`, `Research papers and preprints by Yamamoto Group members and collaborators`, '/publications', "en");
 }
 
 export default async function Page() {

@@ -24,7 +24,7 @@ test('出力先の画像だけを最適化し、元画像とPNGの画素を保�
         const pngBefore = await sharp(png).raw().toBuffer();
         const sourceBefore = await readFile(source);
         const sizesBefore = await Promise.all(['photo.jpg', 'graphic.png'].map(async f => (await readFile(path.join(out, 'nested', f))).length));
-        const result = await optimizeExportImages(out);
+        const result = await optimizeExportImages(out, path.join(root, 'export-cache'));
         assert.ok(result.count >= 1);
         assert.deepEqual(await readFile(source), sourceBefore);
         assert.deepEqual(await sharp(png).raw().toBuffer(), pngBefore);
