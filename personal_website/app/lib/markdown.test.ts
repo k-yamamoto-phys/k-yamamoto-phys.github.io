@@ -37,6 +37,29 @@ describe("convertMarkdownToHtml", () => {
         expect(html).toContain('rel="nofollow noopener noreferrer"');
     });
 
+    it("renders a local PDF directive and leaves an unsupported PDF URL as visible text", async () => {
+        const html = await convertMarkdownToHtml([
+            "[Seminar](https://example.com/seminar)",
+            "",
+            '::pdf-preview{src="/pdfs/presentations/seminar.pdf"}',
+            "",
+            '::pdf-preview{src="//example.com/remote.pdf"}',
+        ].join("\n"));
+
+        expect(html).toContain('href="https://example.com/seminar"');
+        expect(html).toContain('class="pdf-preview not-prose" href="/pdfs/presentations/seminar.pdf"');
+        expect(html).toContain('src="/pdfs/presentations/seminar.webp"');
+        expect(html).toContain('<p>::pdf-preview{src="//example.com/remote.pdf"}</p>');
+        expect(html).not.toContain('href="//example.com/remote.pdf"');
+    });
+
+    it("leaves a PDF directive written inside a fenced example as code", async () => {
+        const html = await convertMarkdownToHtml('```markdown\n::pdf-preview{src="/pdfs/handout.pdf"}\n```');
+
+        expect(html).toContain('<pre><code class="language-markdown">::pdf-preview');
+        expect(html).not.toContain('class="pdf-preview not-prose"');
+    });
+
     it("wraps images with a caption container and renders the alt text", async () => {
         const html = await convertMarkdownToHtml("![Caption](image.png)");
         expect(html).toContain(

@@ -3,6 +3,7 @@
 @tailwind utilities; */
 
 @import 'tailwindcss';
+@import '../../styles/pdf-preview.css';
 @plugin "@tailwindcss/typography";
 @config "./tailwind.config.js";
 @plugin "daisyui";
