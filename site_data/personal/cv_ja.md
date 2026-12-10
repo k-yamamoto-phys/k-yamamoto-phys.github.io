@@ -48,7 +48,7 @@
 ---
 
 ## 受賞
-- **2026年10月8日**  
+- **2026年11月20日**  
   [第15回 エヌエフ基金研究開発奨励賞](https://nf-foundation.or.jp/award/outline.html)，一般財団法人エヌエフ基金  
 (受賞題目: 非平衡開放系における超伝導の機能開拓)
 
@@ -96,7 +96,7 @@
   [最優秀ポスター賞](https://sces2020.org/program-2/), International Conference on Strongly Correlated Electron Systems 2020  
 (発表題目: Theory of collective excitations and nonequilibrium phase transition in dissipative fermionic superfluids)
 
-- **2021年3月–2023年10月, 2024年3月–2025年10月**  
+- **2021年3月–2026年8月**  
   [高被引用文献](https://www.webofscience.com/wos/woscc/full-record/WOS:000486654900003), Web of Science Core Collection  
 (Phys. Rev. Lett. 123, 123601 (2019))
 
