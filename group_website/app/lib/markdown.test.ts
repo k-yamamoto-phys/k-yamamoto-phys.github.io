@@ -60,7 +60,7 @@ describe("convertMarkdownToHtml", () => {
 
     it("adds the group base path to both the PDF and its preview image", async () => {
         vi.stubEnv("NEXT_PUBLIC_GROUP_BASE_PATH", "/group");
-        const html = await convertMarkdownToHtml("```pdf-preview\n/pdfs/presentations/seminar.pdf\n```");
+        const html = await convertMarkdownToHtml('::pdf-preview{src="/pdfs/presentations/seminar.pdf"}');
 
         expect(html).toContain('href="/group/pdfs/presentations/seminar.pdf"');
         expect(html).toContain('src="/group/pdfs/presentations/seminar.webp"');

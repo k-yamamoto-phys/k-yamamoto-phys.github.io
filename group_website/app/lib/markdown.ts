@@ -9,10 +9,11 @@ import rehypeExternalLinks from "rehype-external-links";
 import rehypeStringify from "rehype-stringify";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import remarkDirective from "remark-directive";
 // import type { ContainerNode } from "./container-node";
 import remarkParse from "remark-parse";
 import { markdownImagePath } from "../../../scripts/markdown-image-path";
-import { rehypePdfPreview } from "../../../scripts/markdown-pdf-preview";
+import { hasPdfPreview, remarkPdfPreview, rehypePdfPreview } from "../../../scripts/markdown-pdf-preview";
 import { withBasePath, withoutBasePath } from "./site-paths";
 import remarkGfm from "remark-gfm";
 export async function convertMarkdownToHtml(markdownString: string): Promise<string> {
@@ -20,6 +21,7 @@ export async function convertMarkdownToHtml(markdownString: string): Promise<str
     const processedContent = await remark()
         .use(remarkMath)
          .use(remarkGfm)  
+        .use(hasPdfPreview(markdownString) ? [remarkDirective, remarkPdfPreview] : [])
         .use(remarkRehype) // Markdown → HTML AST に変換
         .use(rehypeExternalLinks, {
             target: "_blank",
@@ -39,6 +41,7 @@ export async function convertMarkdownToHtmlWithSectionize(markdownString: string
     const altParts = await extractAlts(markdownString); // 画像のalt部分を事前に抽出（remarkmathがparse前に動作して、alt内の数式ノーテーションを削除してしまうため）
     const processedContent = await remark()
         .use(remarkMath)
+        .use(hasPdfPreview(markdownString) ? [remarkDirective, remarkPdfPreview] : [])
         .use(remarkRehype) // Markdown → HTML AST に変換
         .use(rehypeExternalLinks, {
             target: "_blank",
