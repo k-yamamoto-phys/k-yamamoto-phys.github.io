@@ -6,7 +6,7 @@ import React from "react";
 import Acctivity from "@/app/ui/server/acctivity";
 
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`最近の活動`, `最近の活動と更新情報`, '/ja/activities', "ja");
+    return MetadataGenerator(`最近の活動`, `研究成果、受賞、セミナーなど、山本グループの最近の活動`, '/ja/activities', "ja");
 }
 
 export default async function Page() {

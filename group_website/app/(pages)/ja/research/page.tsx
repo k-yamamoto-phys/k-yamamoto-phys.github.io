@@ -6,7 +6,7 @@ import { PressReleases } from "@/app/ui/server/press_release";
 import { IoIosArrowDown } from "react-icons/io";
 
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`研究`, `山本グループの研究紹介`, '/ja/research', "ja");
+    return MetadataGenerator(`研究`, `非平衡量子多体物理に関する山本グループの研究テーマとプレスリリース`, '/ja/research', "ja");
 }
 
 export default async function Pages() {

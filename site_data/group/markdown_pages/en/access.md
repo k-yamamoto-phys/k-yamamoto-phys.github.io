@@ -1,6 +1,6 @@
 ---
 title: Lab Location
-description: access information for Yamamoto Group
+description: Yamamoto Group lab location and map of Osaka Metropolitan University's Sugimoto Campus
 ---
 
 # Lab Location

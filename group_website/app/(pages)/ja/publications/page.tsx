@@ -16,7 +16,7 @@ type Paper = {
     };
 }
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`出版物`, `大阪公立大学・山本和樹の学術出版物一覧`, '/ja/publications', "ja");
+    return MetadataGenerator(`出版物`, `山本グループのメンバーと共同研究者による学術論文・プレプリントの一覧`, '/ja/publications', "ja");
 }
 
 export default async function Page() {
