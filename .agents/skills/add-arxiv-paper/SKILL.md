@@ -20,4 +20,6 @@ description: 新しいarXiv投稿を山本和樹の個人サイト・研究室�
 
    `paper_regular.yml` に `journal: null` のプレプリントを登録し、`activity.yml` に `label: publication` の日英記事を入れる。活動欄は `AGENTS.md` の投稿報告の文例どおり、太字の「arXiv」を論文にリンクする。既存の同じ論文や活動記事は保持し、未登録の箇所だけを補う。日英の片方が欠けている記事や、掲載済み論文が見つかった場合は、スクリプトの出力を確認して個別に扱う。依頼による例外は、実際の差分が指定どおりになるよう調整する。
 
+   総説論文には `--review` を指定し、`articleType: review` として登録する。雑誌に掲載されたら同じ項目の `journal` に誌名と URL を登録すると、プレプリント欄から総説論文（Review Articles）欄に移る。
+
 4. 依頼対象の各サイトに論文と日英記事が揃い、日付順、リンク、既存項目が保たれていることを確認する。`git diff --check` と、対象の `activity.yml` に対する `python site_data/_misc/sort_presentation.py --check` を実行する。変更がある場合は `AGENTS.md` の手順で `main` にコミットし、`origin/main` に push して確認する。更新した掲載先と公開への反映状況を報告する。

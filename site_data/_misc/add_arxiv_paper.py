@@ -49,6 +49,8 @@ def paper_update(source, path, args):
     if existing is not None:
         if existing["journal"] is not None:
             raise ValueError(f"{path}: この論文は掲載誌付きで登録されています")
+        if args.review and existing.get("articleType") != "review":
+            raise ValueError(f"{path}: 登録済みの論文に articleType: review を追加してください")
         return source
 
     # 数値にすると末尾の桁が落ちるIDだけを引用符で囲み、リンク先を保つ。
@@ -61,10 +63,12 @@ def paper_update(source, path, args):
     if not plain_authors:
         authors = json.dumps(authors, ensure_ascii=False)
 
+    article_type = "  articleType: review\n" if args.review else ""
     block = (
         f"- title: {json.dumps(args.title, ensure_ascii=False)}\n"
         f"  authors: {authors}\n"
-        f"  note: null\n  arXiv: {arxiv}\n  year: {args.year}\n  journal: null\n"
+        f"  note: null\n  arXiv: {arxiv}\n  year: {args.year}\n"
+        f"{article_type}  journal: null\n"
     )
     index = next((i for i, entry in enumerate(entries) if entry["year"] <= args.year), len(entries))
     return insert_entry(source, entries, index, block)
@@ -86,12 +90,13 @@ def activity_update(source, path, args):
         return source
 
     url = f"https://arxiv.org/abs/{args.arxiv_id}"
+    paper_type_ja, paper_type_en = ("総説論文", "Review article") if args.review else ("原著論文", "Original paper")
     block = (
         f'- date: "{args.activity_date.isoformat()}"\n'
         f'  label: publication\n  content:\n    ja: >\n'
-        f'      原著論文 "{args.title}" を [**arXiv**]({url}) に投稿しました\n'
+        f'      {paper_type_ja} "{args.title}" を [**arXiv**]({url}) に投稿しました\n'
         f'    en: >\n'
-        f'      Original paper "{args.title}" has appeared on [**arXiv**]({url})\n'
+        f'      {paper_type_en} "{args.title}" has appeared on [**arXiv**]({url})\n'
     )
     index = next((i for i, entry in enumerate(entries) if date_key(entry) < args.activity_date), len(entries))
     return insert_entry(source, entries, index, block)
@@ -105,6 +110,7 @@ def main():
     parser.add_argument("--year", type=int, required=True, help="初回投稿年")
     parser.add_argument("--activity-date", type=date.fromisoformat, required=True, help="活動欄の掲載日（YYYY-MM-DD）")
     parser.add_argument("--site", choices=("both", "personal", "group"), default="both", help="掲載先。既定は両サイト")
+    parser.add_argument("--review", action="store_true", help="総説論文として登録")
     parser.add_argument("--dry-run", action="store_true", help="書き込まずに差分を表示")
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9]{2}(?:0[1-9]|1[0-2])\.[0-9]{4,5}", args.arxiv_id):
