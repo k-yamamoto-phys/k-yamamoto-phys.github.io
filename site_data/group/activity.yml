@@ -13,6 +13,13 @@
 #       hogehoge san invited talk
 #     en: >
 #       hogehoge san invited talk
+- date: "2026-12-30"
+  label: publication
+  content:
+    ja: >
+      総説論文 "Probing monitored quantum many-body dynamics through measurement records" を [**arXiv**](https://arxiv.org/abs/2612.44267) に投稿しました
+    en: >
+      Review article "Probing monitored quantum many-body dynamics through measurement records" has appeared on [**arXiv**](https://arxiv.org/abs/2612.44267)
 - date: "2026-12-09"
   label: invited seminar
   content:
