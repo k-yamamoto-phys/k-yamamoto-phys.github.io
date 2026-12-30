@@ -70,25 +70,30 @@ jobs:
         working-directory: ./personal_website
         run: npm ci
 
+      - name: Prepare personal website images
+        working-directory: ./personal_website
+        run: node ../scripts/prepare-markdown-images.mjs
+
       - name: Build personal website
         working-directory: ./personal_website
-        run: |
-          node ../scripts/prepare-markdown-images.mjs
-          npx --no-install next build
+        run: npx --no-install next build
 
       - name: Install group website dependencies
         working-directory: ./group_website
         run: npm ci
+
+      - name: Prepare group website images
+        working-directory: ./group_website
+        run: |
+          node utils/prepare-display-images.mjs
+          node ../scripts/prepare-markdown-images.mjs
 
       - name: Build group website for /group/
         working-directory: ./group_website
         env:
           NEXT_PUBLIC_GROUP_BASE_PATH: /group
           NEXT_PUBLIC_GROUP_PUBLIC_URL: https://k-yamamoto-phys.github.io/group
-        run: |
-          node utils/prepare-display-images.mjs
-          node ../scripts/prepare-markdown-images.mjs
-          npx --no-install next build
+        run: npx --no-install next build
 
       - name: Generate sitemap including group pages
         working-directory: ./personal_website
