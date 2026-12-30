@@ -62,13 +62,15 @@ export default async function Page() {
                     ))
                 }
             </ul>
-            <h2>総説論文</h2>
             {review_articles.length > 0 && (
-                <ul className="list-none">
-                    {review_articles.map((paper, index) => (
-                        <PaperItem key={index} paper={paper} number={total_published_count - index} />
-                    ))}
-                </ul>
+                <>
+                    <h2>総説論文</h2>
+                    <ul className="list-none">
+                        {review_articles.map((paper, index) => (
+                            <PaperItem key={index} paper={paper} number={total_published_count - index} />
+                        ))}
+                    </ul>
+                </>
             )}
             <h2>査読付き原著論文</h2>
             {
