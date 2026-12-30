@@ -1,6 +1,6 @@
 # date の降順（新しい日付が上）。追加後は python site_data/_misc/sort_presentation.py を実行。
-- title: "Localized states of the non-Hermitian Schrödinger equation with a complex 1/r2 potential: from Efimov states to bipolarons"
-  presenter: Kyoka Tsunoda, Kazuki Yamamoto, and Shimpei Endo
+- title: "Emergence of Exceptional Fermionic Superfluidity with spin-dependent nonreciprocity"
+  presenter: Soma Takemori, Kazuki Yamamoto and Akihisa Koga
   date: "2027-03-01"
   category: international
   type: poster
@@ -14,6 +14,14 @@
   type: poster
   detail: >
     [Novel quantum states in condensed matter 2027 (NQS2027)](https://indico.yukawa.kyoto-u.ac.jp/event/104/overview) @ Yukawa Institute for Theoretical Physics, Kyoto, March 2027
+- title: "Localized states of the non-Hermitian Schrödinger equation with a complex 1/r2 potential: from Efimov states to bipolarons"
+  presenter: Kyoka Tsunoda, Kazuki Yamamoto, and Shimpei Endo
+  date: "2027-03-01"
+  category: international
+  type: poster
+  detail: >
+    [Novel quantum states in condensed matter 2027 (NQS2027)](https://indico.yukawa.kyoto-u.ac.jp/event/104/)
+    @ Yukawa Institute for Theoretical Physics, Kyoto, March 2027
 - title: "周期駆動下の超伝導体の量子マスター方程式による解析"
   presenter: 重冨友汰，中川大也，山本和樹，白石航暉，吉田恒也
   date: "2026-12-16"
@@ -23,18 +31,13 @@
     [量子物質における超伝導研究の最前線](https://www.rs.tus.ac.jp/tohyama/SC2026/) @ Kyoto University, December 2026
 - title: Exceptional fermionic superfluidity with spin-dependent nonreciprocity
   presenter: Kazuki Yamamoto
-  date: "2026-12-07"
+  date: "2026-12-10"
   category: seminar
   type: invited
-  detail: >
+  detail: |
     [Fundamental Quantum Science Program Seminar](https://fqsp.riken.jp/program/) @ RIKEN, December 2026
-- title: "Quantum Master Equation Approach to Periodically Driven Superconductors"
-  presenter: Yuta Shigedomi, Masaya Nakagawa, Kazuki Yamamoto, Koki Shiraishi and Tsuneya Yoshida
-  date: "2026-11-24"
-  category: international
-  type: poster
-  detail: >
-    [CDS × QUAST Joint Workshop Frontiers in Correlated Quantum Matter](https://rytaroarita.github.io/cds-quast-conference2026/index.html) @ University of Tokyo, November 2026
+
+    ::pdf-preview{src="/pdfs/presentations/20261210_FQSP_Seminar_series_No28.pdf"}
 - title: "Exceptional fermionic superfluidity with spin-dependent nonreciprocity"
   presenter: Kazuki Yamamoto
   date: "2026-11-26"
@@ -43,6 +46,13 @@
   detail: >
     [Atomic Physics 2026](https://www.pks.mpg.de/atom26) @ Max Planck Institute for the Physics of Complex Systems (MPIPKS), Dresden, November 2026
 
+- title: "Quantum Master Equation Approach to Periodically Driven Superconductors"
+  presenter: Yuta Shigedomi, Masaya Nakagawa, Kazuki Yamamoto, Koki Shiraishi and Tsuneya Yoshida
+  date: "2026-11-24"
+  category: international
+  type: poster
+  detail: >
+    [CDS × QUAST Joint Workshop Frontiers in Correlated Quantum Matter](https://rytaroarita.github.io/cds-quast-conference2026/index.html) @ University of Tokyo, November 2026
 - title: "Dissipation-induced nonequilibrium phase transitions of fermionic superfluids in multi-terminal Josephson junctions"
   presenter: Soma Takemori and Kazuki Yamamoto
   date: "2026-11-23"
@@ -50,6 +60,7 @@
   type: poster
   detail: >
     [Atomic Physics 2026](https://www.pks.mpg.de/atom26) @ Max Planck Institute for the Physics of Complex Systems (MPIPKS), Dresden, November 2026
+    ![Poster presentation by Mr. Soma Takemori at Atomic Physics 2026](images/presentations/atom26_takemori.jpg)
 
 - title: "周期駆動下の超伝導体の量子マスター方程式による解析"
   presenter: 重冨友汰，中川大也，山本和樹，白石航暉，吉田恒也
@@ -195,4 +206,3 @@
   type: invited
   detail: >
     [META 2026](https://metaconferences.org/META26/index.php/META) @ DUBLIN, Ireland, July 2026
-

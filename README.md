@@ -34,6 +34,17 @@
 - 画像の `alt` からキャプションを生成
 - 両サイトの `presentation.yml`・`activity.yml`・`press_releases.yml` は、ルートで `python site_data/_misc/sort_presentation.py` を実行すると、コメントや書式を保って日付降順にソート可能（PyYAML が必要）。期間は開始日を基準とし、同日の順序は維持する。`--check` で書き換えずに確認でき、未整列なら終了コード 1 を返す。
 
+発表のPDFをカード表示するには、掲載先の `public/pdfs/presentations/` にPDFと、1ページ目を画像にした同名の `.webp` を置きます。`presentation.yml` の `detail` は `|` で改行を保持し、会議情報の後に空行を置いて `pdf-preview` ディレクティブを書きます。記法には [remark-directive](https://github.com/remarkjs/remark-directive) の `::名前{属性}` を使います。
+
+```yaml
+  detail: |
+    [会議名](https://example.com/seminar) @ 会場, 2026年12月
+
+    ::pdf-preview{src="/pdfs/presentations/seminar.pdf"}
+```
+
+カード全体を押すとPDFが開きます。研究室サイトでも `detail` には `/group` を付けずに書きます。
+
 ## 開発
 
 devcontainer を利用する場合は、ホストに Git が必要です。初回起動時に
@@ -77,3 +88,5 @@ npm run lint
 研究室サイトのトップ画像と `public/images/members/all/` にある集合写真は、元画像から表示用 WebP も自動生成します。集合写真の変更時は `site_data/group/_metadata.js` の `all_member_img` に元画像のパスを指定してください。表示用画像は開発開始時と公開ビルド時に生成され、Git には保存しません。
 
 Markdown には従来どおり `![説明](/images/example.png)` のように元画像を指定してください。各サイトの `public/` にある JPEG・PNG から、開発開始時と公開ビルド時に表示用 WebP を生成します。PNG は可逆変換、JPEG は高画質で変換し、元画像より小さくなる場合にのみ使用します。外部画像、動画形式やアニメーション、変換できない画像は元の指定のまま表示します。生成画像は Git に保存しません。
+
+画像の変換結果と研究室サイトのOGP画像は、各サイトの `.next/cache/site-assets/` に保存します。公開ワークフローはこのキャッシュを復元します。元画像、変換設定、エンコーダーが同じ画像は再圧縮せず、OGPはページタイトル・言語・背景・フォント・描画処理が同じならキャッシュから復元します。

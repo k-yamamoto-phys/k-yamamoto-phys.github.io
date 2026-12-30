@@ -23,7 +23,7 @@ test('元PNGを保ったまま可逆WebPを生成し、出力最適化で再圧�
         assert.ok((await sharp(before).ensureAlpha().raw().toBuffer()).equals(await sharp(input).ensureAlpha().raw().toBuffer()), "PNG と WebP の画素が一致する");
         const out = path.join(root, 'out');
         await cp(pub, out, { recursive: true });
-        await optimizeExportImages(out);
+        await optimizeExportImages(out, path.join(root, 'export-cache'));
         assert.ok((await readFile(path.join(out, '_optimized/images/diagram.png.webp'))).equals(before));
         assert.ok((await readFile(original)).equals(input));
     } finally {

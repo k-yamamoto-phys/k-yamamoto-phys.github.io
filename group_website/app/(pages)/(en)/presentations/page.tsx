@@ -21,7 +21,7 @@ const BadgeMap = {
     poster: "presentation-badge--poster",
 }
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`Presentations`, `presentations by Dr. Kazuki Yamamoto`, '/presentations', "en");
+    return MetadataGenerator(`Presentations`, `Presentations by Yamamoto Group members and collaborators at conferences and seminars`, '/presentations', "en");
 }
 
 

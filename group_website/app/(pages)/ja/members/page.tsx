@@ -23,7 +23,7 @@ export type memberEntry = {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`メンバー`, `メンバー一覧`, '/ja/members', "ja");
+    return MetadataGenerator(`メンバー`, `山本グループのメンバーと研究協力者の紹介`, '/ja/members', "ja");
 }
 
 export default async function Page() {

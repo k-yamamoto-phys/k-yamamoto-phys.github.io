@@ -10,22 +10,24 @@ type Paper = {
     arXiv?: string;
     year?: number;
     note?: string;
+    articleType?: "review";
     journal?: {
         name: string;
         url: string;
-    };
+    } | null;
 }
 export async function generateMetadata(): Promise<Metadata> {
-    return MetadataGenerator(`Publications`, `List of academic publications in Yamamoto group`, '/publications', "en");
+    return MetadataGenerator(`Publications`, `Research papers and preprints by Yamamoto Group members and collaborators`, '/publications', "en");
 }
 
 export default async function Page() {
     const regular_paper = paper_data as Paper[];
     const preprints = regular_paper.filter(p => p.journal === null);
-    const published_papers = regular_paper.filter(p => p.journal !== null);
-    const total_published_count = published_papers.length;
-    const published_papers_by_year = Object.entries(
-        published_papers.reduce((acc, paper) => {
+    const review_articles = regular_paper.filter(p => p.journal !== null && p.articleType === "review");
+    const original_papers = regular_paper.filter(p => p.journal !== null && p.articleType !== "review");
+    const total_published_count = original_papers.length + review_articles.length;
+    const original_papers_by_year = Object.entries(
+        original_papers.reduce((acc, paper) => {
             const year = paper.year || 'Unknown';
             if (!acc[year]) acc[year] = [];
             acc[year].push(paper);
@@ -45,15 +47,25 @@ export default async function Page() {
                     ))
                 }
             </ul>
-            {published_papers_by_year?.length && <h2>Original Papers</h2>}
+            {review_articles.length > 0 && (
+                <>
+                    <h2>Review Articles</h2>
+                    <ul className="list-none">
+                        {review_articles.map((paper, index) => (
+                            <PaperItem key={index} paper={paper} number={total_published_count - index} />
+                        ))}
+                    </ul>
+                </>
+            )}
+            {original_papers_by_year?.length && <h2>Original Papers</h2>}
             {
-                (published_papers_by_year ?? []).map(({ year, data }, index) => (
+                (original_papers_by_year ?? []).map(({ year, data }, index) => (
                     <React.Fragment key={index}>
                         <h3>{year}</h3>
                         <ul className="list-none">
                             {
                                 data.map((paper, index) => (
-                                    <PaperItem key={index} paper={paper} number={total_published_count - (published_papers.indexOf(paper))} />
+                                    <PaperItem key={index} paper={paper} number={original_papers.length - original_papers.indexOf(paper)} />
                                 ))
                             }
                         </ul>

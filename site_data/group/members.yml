@@ -10,10 +10,10 @@
   message:
     ja: |
       **email**: kazuki-yamamoto + [atmark] + omu.ac.jp  
-      [個人ページ](https://k-yamamoto-phys.github.io/ja)  
+      [個人ページ](https://k-yamamoto-phys.github.io/ja)
     en: |
       **email**: kazuki-yamamoto + [atmark] + omu.ac.jp  
-      [personal page](https://k-yamamoto-phys.github.io/)  
+      [personal page](https://k-yamamoto-phys.github.io/)
 - name:
     ja: 小森麟太郎
     en: Rintaro Komori
@@ -24,9 +24,9 @@
   photo: /images/members/profile/komori-rintaro.jpg
   message:
     ja: |
-      
+
     en: |
-      
+
 - name:
     ja: 辻利将
     en: Toshimasa Tsuji
@@ -37,9 +37,9 @@
   photo: /images/members/profile/tsuji-toshimasa.jpg
   message:
     ja: |
-      
+
     en: |
-      
+
 - name:
     ja: 松原虎之介
     en: Toranosuke Matsubara
@@ -50,9 +50,9 @@
   photo: null
   message:
     ja: |
-      [個人ページ](https://sites.google.com/view/tmatsubara/)  
+      [個人ページ](https://sites.google.com/view/tmatsubara/)
     en: |
-      [personal page](https://sites.google.com/view/tmatsubara/)  
+      [personal page](https://sites.google.com/view/tmatsubara/)
 - name:
     ja: 竹森颯真
     en: Soma Takemori
@@ -62,8 +62,10 @@
   type: colabrator
   photo: null
   message:
-    ja: ""
-    en: ""
+    ja: |
+      [個人ページ](https://sites.google.com/view/stakemorihomepage/home)
+    en: |
+      [personal page](https://sites.google.com/view/stakemorihomepage/home)
 - name:
     ja: 藤井淳太朗
     en: Juntaro Fujii
