@@ -47,13 +47,15 @@ export default async function Page() {
                     ))
                 }
             </ul>
-            <h2>Review Articles</h2>
             {review_articles.length > 0 && (
-                <ul className="list-none">
-                    {review_articles.map((paper, index) => (
-                        <PaperItem key={index} paper={paper} number={total_published_count - index} />
-                    ))}
-                </ul>
+                <>
+                    <h2>Review Articles</h2>
+                    <ul className="list-none">
+                        {review_articles.map((paper, index) => (
+                            <PaperItem key={index} paper={paper} number={total_published_count - index} />
+                        ))}
+                    </ul>
+                </>
             )}
             {original_papers_by_year?.length && <h2>Original Papers</h2>}
             {
