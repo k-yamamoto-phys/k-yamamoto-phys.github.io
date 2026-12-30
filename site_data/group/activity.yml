@@ -13,20 +13,27 @@
 #       hogehoge san invited talk
 #     en: >
 #       hogehoge san invited talk
+- date: "2026-12-28"
+  label: publication
+  content:
+    ja: >
+      総説論文 "Probing monitored quantum many-body dynamics through measurement records" を [**arXiv**](https://arxiv.org/abs/2612.44267) に投稿しました
+    en: >
+      Review article "Probing monitored quantum many-body dynamics through measurement records" has appeared on [**arXiv**](https://arxiv.org/abs/2612.44267)
 - date: "2026-12-09"
   label: invited seminar
   content:
     ja: >
-      山本講師が理化学研究所にて [Fundamental Quantum Science Program Seminar](https://fqsp.riken.jp/program/) を行います
+      山本講師が理化学研究所にて [Fundamental Quantum Science Program Seminar](https://fqsp.riken.jp/program/) を行いました
     en: >
-      Prof. Yamamoto is going to give a [Fundamental Quantum Science Program Seminar](https://fqsp.riken.jp/program/) at RIKEN
+      Prof. Yamamoto has given a [Fundamental Quantum Science Program Seminar](https://fqsp.riken.jp/program/) at RIKEN
 - date: "2026-11-26"
   label: invited talk
   content:
     ja: >
-      山本講師が [Atomic Physics 2026](https://www.pks.mpg.de/atom26) - Max Planck Institute for the Physics of Complex Systems, Dresden で招待講演を行います
+      山本講師が [Atomic Physics 2026](https://www.pks.mpg.de/atom26) - Max Planck Institute for the Physics of Complex Systems, Dresden で招待講演を行いました
     en: >
-      Prof. Yamamoto is going to give an invited talk in [Atomic Physics 2026](https://www.pks.mpg.de/atom26) - Max Planck Institute for the Physics of Complex Systems, Dresden
+      Prof. Yamamoto has given an invited talk in [Atomic Physics 2026](https://www.pks.mpg.de/atom26) - Max Planck Institute for the Physics of Complex Systems, Dresden
 - date: "2026-11-18"
   label: publication
   content:
